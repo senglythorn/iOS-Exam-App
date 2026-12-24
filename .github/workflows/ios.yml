@@ -5,11 +5,12 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build Quasar application
-    runs-on: ubuntu-latest
+    name: Build iOS IPA
+    runs-on: macos-15
 
     steps:
       - name: Checkout
@@ -30,5 +31,44 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build
-        run: npm run build
+      - name: Build Quasar Capacitor web assets
+        run: npm run build -- -m capacitor -T ios --skip-pkg
+
+      - name: Install Capacitor dependencies
+        working-directory: src-capacitor
+        run: npm ci
+
+      - name: Sync iOS project
+        working-directory: src-capacitor
+        run: npx cap sync ios
+
+      - name: Install CocoaPods
+        working-directory: src-capacitor/ios/App
+        run: pod install
+
+      - name: Archive iOS app
+        run: |
+          mkdir -p build
+          xcodebuild \
+            -workspace src-capacitor/ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/App.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app build/Payload/
+          ditto -c -k --sequesterRsrc --keepParent build/Payload build/App-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-IPA
+          path: build/App-unsigned.ipa
+          if-no-files-found: error
