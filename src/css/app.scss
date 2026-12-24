@@ -1,0 +1,129 @@
+// app global css in SCSS form
+.font-size {
+  font-size: 18px;
+}
+
+.q-table--no-wrap th,
+.q-table--no-wrap td {
+  white-space: break-spaces;
+}
+
+.q-table {
+  font-size: 20px;
+}
+
+.q-table th {
+  font-weight: 900;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Angkor&family=Battambang:wght@100;400&family=Bayon&family=Bokor&family=Chenla&family=Content&family=Dangrek&family=Fasthand&family=Freehand&family=Hanuman:wght@100&family=Khmer&family=Koh+Santepheap:wght@300&family=Koulen&family=Metal&family=Moul&family=Moulpali&family=Nokora:wght@100&family=Odor+Mean+Chey&family=Preahvihear&family=Siemreap&family=Suwannaphum:wght@100&family=Taprom&family=Roboto:wght@300&display=swap');
+
+.roboto {
+  font-family: 'Roboto';
+}
+
+.kh-angkor {
+  font-family: 'Angkor', cursive;
+}
+
+.kh-battambang {
+  font-family: 'Battambang', cursive;
+}
+
+.kh-bayon {
+  font-family: 'Bayon', sans-serif;
+}
+
+.kh-bokor {
+  font-family: 'Bokor', cursive;
+}
+
+.kh-chenla {
+  font-family: 'Chenla', cursive;
+}
+
+.kh-content {
+  font-family: 'Content', cursive;
+}
+
+.kh-dangrek {
+  font-family: 'Dangrek', cursive;
+}
+
+.kh-fasthand {
+  font-family: 'Fasthand', cursive;
+}
+
+.kh-freehand {
+  font-family: 'Freehand', cursive;
+}
+
+.kh-hanuman {
+  font-family: 'Hanuman', serif;
+}
+
+.kh-khmer {
+  font-family: 'Khmer', sans-serif;
+}
+
+.kh-kohSantepheap {
+  font-family: 'Koh Santepheap', cursive;
+}
+
+.kh-koulen {
+  font-family: 'Koulen', cursive;
+}
+
+.kh-metal {
+  font-family: 'Metal', cursive;
+}
+
+.kh-moul {
+  font-family: 'Moul', cursive;
+}
+
+.kh-moulpali {
+  font-family: 'Moulpali', cursive;
+}
+
+.kh-mokora {
+  font-family: 'Nokora', sans-serif;
+}
+
+.kh-odorMeanChey {
+  font-family: 'Odor Mean Chey', serif;
+}
+
+.kh-preahVihear {
+  font-family: 'Preahvihear', sans-serif;
+}
+
+.kh-siemReap {
+  font-family: 'Siemreap', cursive;
+}
+
+.kh-suwannaphum {
+  font-family: 'Suwannaphum', serif;
+}
+
+.kh-taprom {
+  font-family: 'Taprom', cursive;
+}
+
+.my-card {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  width: 180px;
+  max-width: 180px;
+}
+
+.hoverable-card:hover {
+  transform: scale(1.05);
+  transition: 0.5s;
+  box-shadow: 0 10px 22px rgba(70, 2, 2, 0.719);
+}
